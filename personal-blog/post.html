@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>写文章 · 鑫语手记</title>
+  <meta name="description" content="在鑫语手记发布你的新文章，支持标题、分类、正文输入与实时预览。">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('xinyu_blog_v1_theme'));
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* 忽略读取异常 */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <blog-nav active="post"></blog-nav>
+
+    <main>
+      <!-- ============ 页面头部 ============ -->
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="面包屑导航">
+            <a href="index.html">首页</a><span class="sep">/</span><span>写文章</span>
+          </nav>
+          <span class="eyebrow">Write Something</span>
+          <h1>写下此刻的想法</h1>
+          <p class="lead">把学会的知识讲清楚，把经历的事记下来。发布后的文章会立即同步到个人主页的「最新文章」中。</p>
+        </div>
+      </section>
+
+      <!-- ============ 编辑器 + 侧栏 ============ -->
+      <section class="container post-layout">
+        <div class="editor-card card">
+          <div class="editor-top">
+            <span class="editor-author">
+              <span class="mini-avatar">
+                <img v-if="!currentUser" src="images/avatar.svg" alt="">
+                <template v-else>{{ currentUser.slice(0, 1).toUpperCase() }}</template>
+              </span>
+              <span>以 <strong>{{ currentUser || '游客' }}</strong> 的身份发布</span>
+            </span>
+            <a v-if="!currentUser" class="login-hint" href="login.html">
+              登录后使用专属昵称<ui-icon name="arrow-right" :size="14"></ui-icon>
+            </a>
+            <span v-else class="login-hint" style="color: var(--teal);">
+              <ui-icon name="check" :size="14"></ui-icon>已登录
+            </span>
+          </div>
+
+          <!-- 发布成功提示 -->
+          <div class="success-banner" v-if="published" role="status">
+            <ui-icon name="check" :size="16"></ui-icon>
+            <span>发布成功！文章《{{ published.title }}》已同步到个人主页。</span>
+            <a href="index.html#posts">去首页查看<ui-icon name="arrow-right" :size="14"></ui-icon></a>
+          </div>
+
+          <form @submit.prevent="handlePublish" novalidate>
+            <!-- 标题 -->
+            <div class="form-field" :class="{ 'has-error': errors.title }">
+              <label class="form-label" for="post-title">
+                <span>帖子标题<span class="label-hint">一句话概括你想写的内容</span></span>
+                <span class="char-count" :class="{ 'near-limit': form.title.length >= 36 }">{{ form.title.length }} / 40</span>
+              </label>
+              <input id="post-title" ref="titleInput" class="input" type="text" v-model="form.title" maxlength="40"
+                     placeholder="例如：我的第一个 Vue 小练习" autocomplete="off" @input="onTitleInput">
+              <p class="field-error" v-if="errors.title" role="alert">
+                <ui-icon name="x" :size="14"></ui-icon>{{ errors.title }}
+              </p>
+            </div>
+
+            <!-- 分类 -->
+            <div class="form-field">
+              <span class="form-label" id="cat-label">文章分类</span>
+              <div class="cat-options" role="group" aria-labelledby="cat-label">
+                <button type="button" class="cat-option" v-for="c in categoryOptions" :key="c"
+                        :class="{ active: form.category === c }" @click="form.category = c">{{ c }}</button>
+              </div>
+            </div>
+
+            <!-- 正文 -->
+            <div class="form-field" :class="{ 'has-error': errors.content }">
+              <label class="form-label" for="post-content">
+                <span>帖子正文<span class="label-hint">支持分段，换行即可分段</span></span>
+                <span class="char-count" :class="{ 'near-limit': form.content.length >= 900 }">{{ form.content.length }} / 1000</span>
+              </label>
+              <textarea id="post-content" ref="contentInput" class="textarea" v-model="form.content" maxlength="1000"
+                        placeholder="在这里写下你的正文内容…" @input="onContentInput"></textarea>
+              <p class="field-error" v-if="errors.content" role="alert">
+                <ui-icon name="x" :size="14"></ui-icon>{{ errors.content }}
+              </p>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="editor-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <ui-icon name="send" :size="17"></ui-icon>发布文章
+              </button>
+              <button type="button" class="btn btn-ghost btn-lg" @click="handleClear">
+                <ui-icon name="refresh" :size="17"></ui-icon>清空内容
+              </button>
+              <button type="button" class="btn btn-soft btn-lg" @click="showPreview = !showPreview">
+                <ui-icon name="eye" :size="17"></ui-icon>{{ showPreview ? '收起预览' : '实时预览' }}
+              </button>
+            </div>
+            <p class="editor-footnote">
+              <ui-icon name="shield" :size="14"></ui-icon>
+              文章数据仅保存在当前浏览器的本地存储（localStorage）中，刷新页面后仍然保留。
+            </p>
+          </form>
+
+          <!-- 实时预览 -->
+          <div class="preview-panel" v-if="showPreview">
+            <div class="preview-label"><ui-icon name="eye" :size="14"></ui-icon>实时预览</div>
+            <div class="preview-card">
+              <span class="post-cat reader-cat">{{ form.category }}</span>
+              <h3>{{ form.title.trim() || '未命名标题' }}</h3>
+              <p class="preview-meta">{{ authorName }} · 发布于 刚刚 · 约 {{ previewReadingTime }} 分钟读完</p>
+              <div class="preview-body">
+                <p v-for="(para, idx) in previewParagraphs" :key="idx">{{ para }}</p>
+                <p v-if="!previewParagraphs.length" style="color: var(--ink-3)">正文预览会显示在这里…</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 侧栏 -->
+        <aside class="side-column">
+          <div class="side-card card">
+            <h3 class="side-title"><ui-icon name="pen" :size="17"></ui-icon>发布须知</h3>
+            <ul class="rule-list">
+              <li><ui-icon name="check" :size="15"></ui-icon><span>标题和正文均不能为空，提交时会自动去掉首尾空格。</span></li>
+              <li><ui-icon name="check" :size="15"></ui-icon><span>标题最多 40 字，正文最多 1000 字，换行即可分段。</span></li>
+              <li><ui-icon name="check" :size="15"></ui-icon><span>发布成功后，文章会立即出现在个人主页的「最新文章」中。</span></li>
+              <li><ui-icon name="check" :size="15"></ui-icon><span>未登录时以「游客」身份发布；登录后可使用你的专属昵称。</span></li>
+            </ul>
+          </div>
+
+          <div class="side-card card">
+            <h3 class="side-title"><ui-icon name="book" :size="17"></ui-icon>我的发布</h3>
+            <div class="my-posts" v-if="myPosts.length">
+              <div class="my-post" v-for="p in myPosts" :key="p.id">
+                <div class="my-post-main">
+                  <h4>{{ p.title }}</h4>
+                  <div class="my-post-meta">
+                    <span>{{ p.category }}</span><span>·</span><span>{{ formatDate(p.createdAt) }}</span>
+                  </div>
+                </div>
+                <button type="button" class="my-post-del" @click="askDelete(p)" aria-label="删除这篇文章">
+                  <ui-icon name="trash" :size="15"></ui-icon>
+                </button>
+              </div>
+            </div>
+            <p class="side-empty" v-else>你还没有发布过文章，写下第一篇吧。</p>
+          </div>
+
+          <div class="side-card card">
+            <h3 class="side-title"><ui-icon name="trending-up" :size="17"></ui-icon>数据小览</h3>
+            <div class="stat-mini">
+              <div><strong>{{ myPosts.length }}</strong><span>我发布的文章</span></div>
+              <div><strong>{{ myLikes }}</strong><span>收到的喜欢</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <blog-footer></blog-footer>
+
+    <!-- 删除确认弹窗 -->
+    <transition name="modal">
+      <div class="modal-mask" v-if="pendingDelete" @click.self="pendingDelete = null">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+          <h3 class="modal-title" id="delete-title"><ui-icon name="trash" :size="18"></ui-icon>删除文章</h3>
+          <p class="modal-text">确定要删除《{{ pendingDelete.title }}》吗？删除后它会从个人主页同步消失，且无法恢复。</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-soft" @click="pendingDelete = null">取消</button>
+            <button type="button" class="btn btn-danger" @click="confirmDelete">确认删除</button>
+          </div>
+        </div>
+      </div>
+    </transition>
+  </div>
+
+  <script src="js/vendor/vue.global.prod.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/post.js"></script>
+</body>
+</html>

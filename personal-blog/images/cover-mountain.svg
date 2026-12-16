@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfe8ee"/>
+      <stop offset=".5" stop-color="#f7efe0"/>
+      <stop offset="1" stop-color="#ffe1c4"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9dbfc6"/>
+      <stop offset="1" stop-color="#c3d8d6"/>
+    </linearGradient>
+    <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b9497"/>
+      <stop offset="1" stop-color="#7fb0ac"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6f68"/>
+      <stop offset="1" stop-color="#0f4440"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f9d97"/>
+      <stop offset="1" stop-color="#1a5a57"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb27d" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffb27d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sky)"/>
+
+  <!-- sun -->
+  <circle cx="880" cy="176" r="180" fill="url(#sun)" opacity=".6"/>
+  <circle cx="880" cy="176" r="72" fill="#ffb27d"/>
+
+  <!-- clouds -->
+  <g fill="#ffffff" opacity=".8">
+    <ellipse cx="250" cy="120" rx="92" ry="24"/><ellipse cx="308" cy="104" rx="56" ry="24"/><ellipse cx="196" cy="108" rx="44" ry="18"/>
+    <ellipse cx="620" cy="150" rx="70" ry="18" opacity=".75"/><ellipse cx="664" cy="138" rx="42" ry="16" opacity=".75"/>
+    <ellipse cx="1060" cy="110" rx="64" ry="18" opacity=".7"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#4b5f66" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity=".65">
+    <path d="M690 230c9-11 18-11 26 0 8-11 17-11 26 0"/>
+    <path d="M752 206c7-9 15-9 21 0 6-9 14-9 21 0"/>
+    <path d="M420 200c7-9 14-9 20 0 6-9 13-9 20 0"/>
+  </g>
+
+  <!-- far mountains -->
+  <path d="M0 470 L140 360 L230 410 L380 250 L520 400 L640 300 L780 420 L920 320 L1060 410 L1200 330 L1200 560 L0 560 Z" fill="url(#far)"/>
+  <path d="M380 250 L430 300 L400 310 L380 292 L356 314 L334 300 Z" fill="#ffffff" opacity=".85"/>
+  <path d="M920 320 L962 360 L936 368 L920 350 L898 372 L880 358 Z" fill="#ffffff" opacity=".8"/>
+
+  <!-- mid mountains -->
+  <path d="M0 520 L170 410 L280 470 L470 330 L640 480 L760 410 L900 500 L1050 390 L1200 480 L1200 600 L0 600 Z" fill="url(#mid)"/>
+  <path d="M470 330 L520 378 L490 388 L470 368 L448 392 L424 376 Z" fill="#f3faf8" opacity=".85"/>
+  <path d="M1050 390 L1094 434 L1068 442 L1050 424 L1028 446 L1008 430 Z" fill="#f3faf8" opacity=".8"/>
+
+  <!-- lake -->
+  <rect x="0" y="520" width="1200" height="155" fill="url(#lake)"/>
+  <path d="M0 520h1200" stroke="#eaf7f3" stroke-width="5" opacity=".6"/>
+  <g fill="#ffffff" opacity=".22">
+    <rect x="380" y="548" width="220" height="6" rx="3"/><rect x="470" y="574" width="300" height="6" rx="3"/>
+    <rect x="250" y="600" width="180" height="6" rx="3"/><rect x="640" y="622" width="260" height="6" rx="3"/>
+    <rect x="820" y="554" width="110" height="5" rx="2.5"/><rect x="80" y="560" width="150" height="5" rx="2.5"/>
+  </g>
+  <!-- sun reflection -->
+  <g fill="#ffd2a6" opacity=".55">
+    <rect x="836" y="540" width="88" height="7" rx="3.5"/><rect x="848" y="560" width="64" height="6" rx="3"/>
+    <rect x="860" y="580" width="40" height="5" rx="2.5"/>
+  </g>
+
+  <!-- near hills left & right -->
+  <path d="M0 675 L0 470 C120 470 220 520 330 580 C400 616 440 650 470 675 Z" fill="url(#near)"/>
+  <path d="M1200 675 L1200 500 C1120 500 1030 540 960 590 C910 624 880 652 860 675 Z" fill="url(#near)"/>
+
+  <!-- pines on left -->
+  <g fill="#0c3733">
+    <path d="M96 500l34 72h-68z"/><path d="M96 470l28 56h-56z"/>
+    <path d="M182 548l30 62h-60z"/><path d="M182 522l24 48h-48z"/>
+    <path d="M44 560l24 52h-48z"/>
+  </g>
+  <g fill="#14524c">
+    <path d="M130 574l26 58h-52z"/><path d="M252 610l22 50h-44z"/>
+  </g>
+  <!-- pines on right -->
+  <g fill="#0c3733">
+    <path d="M1136 556l30 66h-60z"/><path d="M1136 530l24 50h-48z"/>
+    <path d="M1078 610l24 52h-48z"/>
+  </g>
+
+  <!-- tent & campfire on right shore -->
+  <g>
+    <path d="M1006 628 L1072 560 L1138 628 Z" fill="#f08a4b"/>
+    <path d="M1072 560 L1138 628 L1096 628 Z" fill="#e2542c"/>
+    <path d="M1046 628 L1072 588 L1098 628 Z" fill="#173f3c"/>
+    <path d="M1006 628h132" stroke="#0c3733" stroke-width="5" stroke-linecap="round"/>
+    <!-- campfire -->
+    <path d="M946 628l14-24 12 14 10-20 14 30z" fill="#ffb347"/>
+    <path d="M952 628l8-14 8 8 6-10 8 16z" fill="#e2542c"/>
+    <ellipse cx="964" cy="632" rx="28" ry="6" fill="#0c3733" opacity=".5"/>
+  </g>
+
+  <!-- foreground grass -->
+  <g stroke="#0c3733" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8">
+    <path d="M60 675c4-22 10-36 20-50M86 675c-2-18-8-30-18-40M110 675c6-16 12-24 22-32"/>
+    <path d="M1140 675c-4-22-10-34-20-46M1116 675c4-16 10-26 20-34"/>
+    <path d="M330 675c4-16 8-26 16-36M352 675c-2-12-6-20-14-28"/>
+  </g>
+
+  <!-- sparkle -->
+  <g fill="#ffffff" opacity=".8">
+    <path d="M420 100l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+    <circle cx="540" cy="90" r="4"/><circle cx="1000" cy="270" r="4"/><circle cx="180" cy="230" r="3"/>
+  </g>
+</svg>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 / 注册 · 鑫语手记</title>
+  <meta name="description" content="登录或注册鑫语手记账号，体验带表单校验的登录注册流程。">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('xinyu_blog_v1_theme'));
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* 忽略读取异常 */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <blog-nav active="auth"></blog-nav>
+
+    <main class="auth-wrap">
+      <div class="container">
+        <div class="auth-grid">
+          <!-- 左侧品牌插画区 -->
+          <aside class="auth-side">
+            <img class="side-bg" src="images/cover-code.svg" alt="">
+            <a class="side-brand" href="index.html">
+              <img src="images/favicon.svg" alt="鑫语手记 Logo">鑫语手记
+            </a>
+            <div class="auth-quote">
+              <h3>把日子过成代码，<em>把代码写成诗。</em></h3>
+              <p>登录后，你可以用专属昵称发布文章、留下留言，让这个小站留下更多属于你的痕迹。</p>
+              <ul class="side-points">
+                <li><span class="point-ico"><ui-icon name="pen" :size="14"></ui-icon></span>用专属昵称发布文章</li>
+                <li><span class="point-ico"><ui-icon name="message" :size="14"></ui-icon></span>在留言板留下你的足迹</li>
+                <li><span class="point-ico"><ui-icon name="shield" :size="14"></ui-icon></span>账号仅保存在本机浏览器中</li>
+              </ul>
+            </div>
+            <a class="side-foot" href="index.html"><ui-icon name="arrow-left" :size="15"></ui-icon>返回个人主页</a>
+          </aside>
+
+          <!-- 右侧表单区 -->
+          <div class="auth-main">
+            <!-- 登录状态提示 -->
+            <div class="auth-notice" :class="{ 'is-login': !!currentUser }">
+              <ui-icon class="notice-icon" :name="currentUser ? 'check' : 'user'" :size="18"></ui-icon>
+              <div v-if="!currentUser">
+                <strong>你当前处于未登录状态</strong>，游客身份也可以浏览文章和留言，登录后可使用专属昵称发布内容。
+                <div class="notice-links">
+                  <a href="index.html">先去首页看看<ui-icon name="arrow-right" :size="13"></ui-icon></a>
+                  <a href="message.html">去留言板<ui-icon name="arrow-right" :size="13"></ui-icon></a>
+                </div>
+              </div>
+              <div v-else>
+                <strong>已登录：{{ currentUser }}</strong>，欢迎回来！现在可以去发布文章或留言了。
+                <div class="notice-links">
+                  <a href="post.html">去写文章<ui-icon name="arrow-right" :size="13"></ui-icon></a>
+                  <a href="message.html">去留言板<ui-icon name="arrow-right" :size="13"></ui-icon></a>
+                  <a href="#" @click.prevent="handleLogout"><ui-icon name="log-out" :size="13"></ui-icon>退出登录</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 登录 / 注册切换标签 -->
+            <div class="auth-tabs" role="tablist" aria-label="登录或注册">
+              <span class="auth-tab-slider" :class="{ right: mode === 'register' }"></span>
+              <button type="button" class="auth-tab" role="tab" id="tab-login" :aria-selected="mode === 'login'"
+                      :class="{ active: mode === 'login' }" @click="switchMode('login')">登录</button>
+              <button type="button" class="auth-tab" role="tab" id="tab-register" :aria-selected="mode === 'register'"
+                      :class="{ active: mode === 'register' }" @click="switchMode('register')">注册</button>
+            </div>
+
+            <!-- ============ 登录表单 ============ -->
+            <form class="auth-form" v-if="mode === 'login'" key="login" role="tabpanel" aria-labelledby="tab-login"
+                  @submit.prevent="handleLogin" novalidate :class="{ shake: shaking }">
+              <h2>欢迎回来</h2>
+              <p class="auth-form-sub">登录你的账号，继续记录生活与成长。</p>
+
+              <div class="form-alert" v-if="loginAlert.text" role="alert"
+                   :class="loginAlert.type === 'success' ? 'form-alert-success' : 'form-alert-error'">
+                <ui-icon :name="loginAlert.type === 'success' ? 'check' : 'x'" :size="16"></ui-icon>
+                <span>{{ loginAlert.text }}</span>
+              </div>
+
+              <div class="form-field" :class="{ 'has-error': loginErrors.username }">
+                <label class="form-label" for="login-username"><span>账号</span></label>
+                <input id="login-username" ref="loginUsernameInput" class="input" type="text" v-model="loginForm.username"
+                       maxlength="20" placeholder="请输入已注册的账号" autocomplete="username" @input="onLoginInput('username')">
+                <p class="field-error" v-if="loginErrors.username" role="alert">
+                  <ui-icon name="x" :size="14"></ui-icon>{{ loginErrors.username }}
+                </p>
+              </div>
+
+              <div class="form-field" :class="{ 'has-error': loginErrors.password }">
+                <label class="form-label" for="login-password"><span>密码</span></label>
+                <div class="input-wrap">
+                  <input id="login-password" class="input" :type="showLoginPwd ? 'text' : 'password'" v-model="loginForm.password"
+                         maxlength="24" placeholder="请输入密码" autocomplete="current-password" @input="onLoginInput('password')">
+                  <button type="button" class="pwd-toggle" @click="showLoginPwd = !showLoginPwd"
+                          :aria-label="showLoginPwd ? '隐藏密码' : '显示密码'">
+                    <ui-icon :name="showLoginPwd ? 'eye-off' : 'eye'" :size="17"></ui-icon>
+                  </button>
+                </div>
+                <p class="field-error" v-if="loginErrors.password" role="alert">
+                  <ui-icon name="x" :size="14"></ui-icon>{{ loginErrors.password }}
+                </p>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg auth-submit">
+                <ui-icon name="log-in" :size="17"></ui-icon>登录
+              </button>
+
+              <p class="auth-switch">还没有账号？<button type="button" @click="switchMode('register')">立即注册</button></p>
+
+              <div class="demo-box">
+                <span>演示账号：<code>jinjiaxin</code> / 密码：<code>123456</code></span>
+                <button type="button" class="demo-fill" @click="fillDemo">一键填入</button>
+              </div>
+            </form>
+
+            <!-- ============ 注册表单 ============ -->
+            <form class="auth-form" v-else key="register" role="tabpanel" aria-labelledby="tab-register"
+                  @submit.prevent="handleRegister" novalidate :class="{ shake: shaking }">
+              <h2>创建账号</h2>
+              <p class="auth-form-sub">只需一个账号和不少于 6 位的密码，就可以加入这个小站。</p>
+
+              <div class="form-alert" v-if="registerAlert.text" role="alert"
+                   :class="registerAlert.type === 'success' ? 'form-alert-success' : 'form-alert-error'">
+                <ui-icon :name="registerAlert.type === 'success' ? 'check' : 'x'" :size="16"></ui-icon>
+                <span>{{ registerAlert.text }}</span>
+              </div>
+
+              <div class="form-field" :class="{ 'has-error': registerErrors.username }">
+                <label class="form-label" for="reg-username"><span>账号</span></label>
+                <input id="reg-username" ref="regUsernameInput" class="input" type="text" v-model="registerForm.username"
+                       maxlength="20" placeholder="设置一个账号（不能为空）" autocomplete="username" @input="onRegisterInput('username')">
+                <p class="field-error" v-if="registerErrors.username" role="alert">
+                  <ui-icon name="x" :size="14"></ui-icon>{{ registerErrors.username }}
+                </p>
+              </div>
+
+              <div class="form-field" :class="{ 'has-error': registerErrors.password }">
+                <label class="form-label" for="reg-password"><span>密码<span class="label-hint">长度不少于 6 位</span></span></label>
+                <div class="input-wrap">
+                  <input id="reg-password" class="input" :type="showRegPwd ? 'text' : 'password'" v-model="registerForm.password"
+                         maxlength="24" placeholder="请设置不少于 6 位的密码" autocomplete="new-password" @input="onRegisterInput('password')">
+                  <button type="button" class="pwd-toggle" @click="showRegPwd = !showRegPwd"
+                          :aria-label="showRegPwd ? '隐藏密码' : '显示密码'">
+                    <ui-icon :name="showRegPwd ? 'eye-off' : 'eye'" :size="17"></ui-icon>
+                  </button>
+                </div>
+                <p class="field-error" v-if="registerErrors.password" role="alert">
+                  <ui-icon name="x" :size="14"></ui-icon>{{ registerErrors.password }}
+                </p>
+              </div>
+
+              <div class="form-field" :class="{ 'has-error': registerErrors.confirm }">
+                <label class="form-label" for="reg-confirm"><span>确认密码</span></label>
+                <input id="reg-confirm" class="input" :type="showRegPwd ? 'text' : 'password'" v-model="registerForm.confirm"
+                       maxlength="24" placeholder="请再次输入密码" autocomplete="new-password" @input="onRegisterInput('confirm')">
+                <p class="field-error" v-if="registerErrors.confirm" role="alert">
+                  <ui-icon name="x" :size="14"></ui-icon>{{ registerErrors.confirm }}
+                </p>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg auth-submit">
+                <ui-icon name="user" :size="17"></ui-icon>注册账号
+              </button>
+
+              <p class="auth-switch">已经有账号了？<button type="button" @click="switchMode('login')">返回登录</button></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <blog-footer></blog-footer>
+  </div>
+
+  <script src="js/vendor/vue.global.prod.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

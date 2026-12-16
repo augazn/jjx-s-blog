@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe9cf"/>
+      <stop offset=".55" stop-color="#ffd0a6"/>
+      <stop offset="1" stop-color="#ffb98f"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8a17b"/>
+      <stop offset="1" stop-color="#f3bf9c"/>
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6e2c4"/>
+      <stop offset="1" stop-color="#eccd9f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff8a5b" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#ff8a5b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sky)"/>
+
+  <!-- sun -->
+  <circle cx="930" cy="170" r="190" fill="url(#sun)" opacity=".55"/>
+  <circle cx="930" cy="170" r="84" fill="#ff8f5e"/>
+  <circle cx="930" cy="170" r="112" fill="none" stroke="#ffffff" stroke-width="3" opacity=".45"/>
+
+  <!-- clouds -->
+  <g fill="#ffffff" opacity=".72">
+    <ellipse cx="230" cy="128" rx="86" ry="26"/><ellipse cx="290" cy="110" rx="58" ry="26"/><ellipse cx="176" cy="112" rx="44" ry="20"/>
+    <ellipse cx="700" cy="96" rx="70" ry="20"/><ellipse cx="748" cy="82" rx="44" ry="18"/>
+    <ellipse cx="1080" cy="300" rx="62" ry="16" opacity=".6"/>
+  </g>
+
+  <!-- birds -->
+  <g fill="none" stroke="#7a4a3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".7">
+    <path d="M760 170c10-12 20-12 28 0 8-12 18-12 28 0"/>
+    <path d="M830 140c8-10 16-10 22 0 6-10 14-10 22 0"/>
+    <path d="M600 190c8-9 15-9 20 0 6-9 13-9 20 0"/>
+  </g>
+
+  <!-- far hills -->
+  <path d="M0 470 C160 400 290 420 430 452 C600 392 760 420 900 446 C1020 410 1120 420 1200 440 L1200 560 L0 560 Z" fill="url(#hill)"/>
+
+  <!-- library building -->
+  <g>
+    <!-- steps -->
+    <rect x="350" y="500" width="500" height="20" rx="4" fill="#e3c39a"/>
+    <rect x="370" y="484" width="460" height="20" rx="4" fill="#ecd0ab"/>
+    <rect x="390" y="468" width="420" height="20" rx="4" fill="#f4ddbd"/>
+    <!-- body -->
+    <rect x="410" y="294" width="380" height="178" fill="#f6e2c3"/>
+    <rect x="410" y="294" width="380" height="14" fill="#e8c99e"/>
+    <!-- pediment -->
+    <path d="M384 296 L600 196 L816 296 Z" fill="#f9ead2"/>
+    <path d="M430 290 L600 216 L770 290 Z" fill="#f0d5b0"/>
+    <path d="M384 296 L816 296" stroke="#d9b383" stroke-width="10" stroke-linecap="round"/>
+    <!-- clock -->
+    <circle cx="600" cy="262" r="22" fill="#fff8ec" stroke="#c98d5a" stroke-width="5"/>
+    <path d="M600 250v12l8 6" fill="none" stroke="#8a4b33" stroke-width="4" stroke-linecap="round"/>
+    <!-- columns -->
+    <g fill="#e9c898">
+      <rect x="436" y="310" width="24" height="150" rx="4"/><rect x="494" y="310" width="24" height="150" rx="4"/>
+      <rect x="552" y="310" width="24" height="150" rx="4"/><rect x="624" y="310" width="24" height="150" rx="4"/>
+      <rect x="682" y="310" width="24" height="150" rx="4"/><rect x="740" y="310" width="24" height="150" rx="4"/>
+    </g>
+    <g fill="#d4a874" opacity=".7">
+      <rect x="454" y="310" width="6" height="150"/><rect x="512" y="310" width="6" height="150"/>
+      <rect x="570" y="310" width="6" height="150"/><rect x="642" y="310" width="6" height="150"/>
+      <rect x="700" y="310" width="6" height="150"/><rect x="758" y="310" width="6" height="150"/>
+    </g>
+    <!-- door -->
+    <path d="M574 468v-58c0-16 11-28 26-28s26 12 26 28v58z" fill="#8a4b33"/>
+    <path d="M600 384v84" stroke="#f0d5b0" stroke-width="4"/>
+    <!-- windows -->
+    <g fill="#ffcf8f" stroke="#b9855a" stroke-width="4">
+      <rect x="474" y="336" width="18" height="44" rx="9"/><rect x="532" y="336" width="18" height="44" rx="9"/>
+      <rect x="652" y="336" width="18" height="44" rx="9"/><rect x="710" y="336" width="18" height="44" rx="9"/>
+    </g>
+  </g>
+
+  <!-- left tree -->
+  <g>
+    <path d="M136 528c4-70 4-130 0-196h30c-4 66-4 126 0 196z" fill="#8a5a3c"/>
+    <path d="M150 400c-34-12-52-40-50-70M154 372c30-8 50-32 54-60" fill="none" stroke="#8a5a3c" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="150" cy="272" r="88" fill="#e2542c"/>
+    <circle cx="84" cy="310" r="58" fill="#f4a261"/>
+    <circle cx="222" cy="320" r="62" fill="#f4c95d"/>
+    <circle cx="188" cy="232" r="56" fill="#ef7a43"/>
+    <circle cx="116" cy="236" r="46" fill="#f4b25f"/>
+    <g fill="#c9431f" opacity=".55">
+      <circle cx="130" cy="290" r="10"/><circle cx="180" cy="330" r="8"/><circle cx="212" cy="262" r="9"/><circle cx="92" cy="322" r="7"/>
+    </g>
+  </g>
+
+  <!-- right tree -->
+  <g>
+    <path d="M1056 540c4-80 4-150 0-232h34c-4 82-4 152 0 232z" fill="#8a5a3c"/>
+    <path d="M1074 392c-44-14-66-48-62-84M1078 360c38-10 58-38 62-72" fill="none" stroke="#8a5a3c" stroke-width="13" stroke-linecap="round"/>
+    <circle cx="1070" cy="252" r="96" fill="#e2542c"/>
+    <circle cx="1146" cy="292" r="54" fill="#f4c95d"/>
+    <circle cx="990" cy="300" r="60" fill="#f4a261"/>
+    <circle cx="1024" cy="208" r="58" fill="#f08a4b"/>
+    <circle cx="1118" cy="204" r="48" fill="#f4b25f"/>
+    <g fill="#c9431f" opacity=".5">
+      <circle cx="1046" cy="292" r="10"/><circle cx="1100" cy="258" r="8"/><circle cx="1006" cy="230" r="8"/>
+    </g>
+  </g>
+
+  <!-- ground -->
+  <path d="M0 560 C180 520 340 548 520 540 C720 530 900 552 1200 528 L1200 675 L0 675 Z" fill="url(#lawn)"/>
+  <path d="M560 675 C572 618 584 580 600 540 C616 580 628 618 640 675 Z" fill="#e3c297" opacity=".85"/>
+  <ellipse cx="600" cy="560" rx="90" ry="12" fill="#dcb88a" opacity=".6"/>
+
+  <!-- bushes -->
+  <g>
+    <circle cx="330" cy="548" r="30" fill="#e88a4f"/><circle cx="368" cy="556" r="24" fill="#f4b25f"/>
+    <circle cx="852" cy="548" r="30" fill="#e88a4f"/><circle cx="816" cy="558" r="22" fill="#f4c95d"/>
+    <circle cx="50" cy="580" r="34" fill="#f08a4b"/><circle cx="1150" cy="582" r="36" fill="#f08a4b"/>
+  </g>
+
+  <!-- falling leaves -->
+  <g fill="#e2542c">
+    <ellipse cx="330" cy="360" rx="10" ry="5" transform="rotate(-28 330 360)"/>
+    <ellipse cx="890" cy="390" rx="9" ry="4" transform="rotate(24 890 390)" fill="#f4a261"/>
+    <ellipse cx="780" cy="470" rx="10" ry="5" transform="rotate(-16 780 470)" fill="#f4c95d"/>
+    <ellipse cx="280" cy="470" rx="8" ry="4" transform="rotate(36 280 470)" fill="#f4a261"/>
+    <ellipse cx="950" cy="470" rx="9" ry="4" transform="rotate(-30 950 470)"/>
+  </g>
+</svg>
