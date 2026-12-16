@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鑫语手记 · 金佳鑫的个人博客</title>
+  <meta name="description" content="金佳鑫的个人博客：记录计算机专业的学习笔记、校园生活、随笔与摄影，分享正在成长的每一天。">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* 在页面渲染前读取主题，避免深色模式刷新时出现白屏闪烁 */
+    (function () {
+      try {
+        var t = JSON.parse(localStorage.getItem('xinyu_blog_v1_theme'));
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* 忽略读取异常 */ }
+    })();
+  </script>
+</head>
+<body>
+  <div id="app" v-cloak>
+    <blog-nav active="home"></blog-nav>
+
+    <main>
+      <!-- ============ 首屏：个人介绍 + 头像 + 动态时钟 ============ -->
+      <section class="hero" id="top">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">
+              <span class="dot"></span><em>Hello, World</em> · 欢迎来到我的小站
+            </span>
+            <h1>你好，我是<span class="hero-name">金佳鑫</span></h1>
+            <p class="hero-role">
+              <span class="role-prefix">一名</span>
+              <span class="typed-text">{{ typedText }}</span>
+              <span class="cursor" aria-hidden="true"></span>
+            </p>
+            <p class="hero-desc">
+              人工智能与软件学院 <strong>计算机科学与技术</strong> 专业 26 计科 3 班的大一学生。
+              喜欢在深夜写代码，也喜欢在周末背着相机到处走走。
+              这里记录我的学习笔记、生活碎片和一些不成熟的小想法。
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="#posts">
+                <ui-icon name="book" :size="18"></ui-icon>阅读最新文章
+              </a>
+              <a class="btn btn-ghost btn-lg" href="message.html">
+                <ui-icon name="message" :size="18"></ui-icon>给我留言
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="stat"><strong>{{ posts.length }}</strong><span>篇原创文章</span></div>
+              <div class="stat"><strong>{{ totalLikes }}</strong><span>次收到喜欢</span></div>
+              <div class="stat"><strong>{{ messages.length }}</strong><span>条温暖留言</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art">
+            <div class="art-ring" aria-hidden="true"></div>
+            <div class="art-blob" aria-hidden="true"></div>
+            <div class="avatar-frame">
+              <img src="images/avatar.svg" alt="金佳鑫的头像插画">
+            </div>
+            <div class="art-tag tag-1"><ui-icon name="terminal" :size="15"></ui-icon>前端学习中</div>
+            <div class="art-tag tag-2"><ui-icon name="camera" :size="15"></ui-icon>摄影爱好者</div>
+            <div class="art-tag tag-3"><ui-icon name="coffee" :size="15"></ui-icon>咖啡续命中</div>
+            <!-- 动态时钟：每秒更新一次 -->
+            <div class="clock-card">
+              <div class="clock-icon"><ui-icon name="clock" :size="20"></ui-icon></div>
+              <div>
+                <div class="clock-label">Now · 此刻</div>
+                <div class="clock-time">{{ clock.time }}</div>
+                <div class="clock-date">{{ clock.date }} · {{ clock.weekday }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 装饰滚动字带 ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span>Web Design <i>✦</i></span><span>Vue 3 <i>✦</i></span><span>JavaScript <i>✦</i></span><span>Photography <i>✦</i></span>
+            <span>Basketball <i>✦</i></span><span>Reading <i>✦</i></span><span>Coffee <i>✦</i></span><span>HTML &amp; CSS <i>✦</i></span>
+          </div>
+          <div class="marquee-group">
+            <span>Web Design <i>✦</i></span><span>Vue 3 <i>✦</i></span><span>JavaScript <i>✦</i></span><span>Photography <i>✦</i></span>
+            <span>Basketball <i>✦</i></span><span>Reading <i>✦</i></span><span>Coffee <i>✦</i></span><span>HTML &amp; CSS <i>✦</i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ 关于我：折叠面板 + 近况 + 备忘录 ============ -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <span class="eyebrow">About Me</span>
+              <h2 class="section-title">关于我，不止一面</h2>
+              <p class="section-sub">点开下面的面板，认识一下代码之外的我。</p>
+            </div>
+          </div>
+
+          <div class="about-grid">
+            <!-- 折叠面板：Vue 控制展开状态 -->
+            <div class="accordion card" data-reveal>
+              <div class="acc-item" :class="{ open: openIndex === 0 }">
+                <button type="button" class="acc-head" @click="toggleAcc(0)" :aria-expanded="openIndex === 0">
+                  <span class="acc-num">01</span>
+                  <span class="acc-title">个人简介</span>
+                  <span class="acc-icon"><ui-icon name="chevron-down" :size="16"></ui-icon></span>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    <div class="acc-content">
+                      <p class="acc-p">
+                        你好，我是<strong>金佳鑫</strong>，2026 级计算机科学与技术专业本科生。
+                        典型的内向型选手，但聊到代码、相机和篮球时会突然变得话多。
+                      </p>
+                      <p class="acc-p">
+                        高中时因为一个「Hello World」入了编程的坑，现在正在系统学习前端开发。
+                        我相信把一件小事认真做好，本身就是一种很酷的成长。
+                      </p>
+                      <div class="info-grid">
+                        <div class="info-item"><span class="label">姓名</span><strong>金佳鑫</strong></div>
+                        <div class="info-item"><span class="label">专业</span><strong>计算机科学与技术</strong></div>
+                        <div class="info-item"><span class="label">年级</span><strong>2026 级 · 大一</strong></div>
+                        <div class="info-item"><span class="label">班级</span><strong>26 计科 3 班</strong></div>
+                        <div class="info-item"><span class="label">学院</span><strong>人工智能与软件学院</strong></div>
+                        <div class="info-item"><span class="label">城市</span><strong>江苏 · 南京</strong></div>
+                        <div class="info-item"><span class="label">邮箱</span><strong>jinjiaxin@example.com</strong></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc-item" :class="{ open: openIndex === 1 }">
+                <button type="button" class="acc-head" @click="toggleAcc(1)" :aria-expanded="openIndex === 1">
+                  <span class="acc-num">02</span>
+                  <span class="acc-title">专业技能</span>
+                  <span class="acc-icon"><ui-icon name="chevron-down" :size="16"></ui-icon></span>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    <div class="acc-content">
+                      <p class="acc-p" style="margin-bottom: 16px;">都是正在路上的技能值，进度条会随着学习一点点变长。</p>
+                      <div class="skill-list">
+                        <div class="skill-row" v-for="s in skills" :key="s.name">
+                          <div class="skill-top"><span>{{ s.name }}</span><span>{{ s.pct }}%</span></div>
+                          <div class="skill-bar">
+                            <div class="skill-fill" :style="{ width: openIndex === 1 ? s.pct + '%' : '0%' }"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc-item" :class="{ open: openIndex === 2 }">
+                <button type="button" class="acc-head" @click="toggleAcc(2)" :aria-expanded="openIndex === 2">
+                  <span class="acc-num">03</span>
+                  <span class="acc-title">兴趣爱好</span>
+                  <span class="acc-icon"><ui-icon name="chevron-down" :size="16"></ui-icon></span>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    <div class="acc-content">
+                      <div class="hobby-grid">
+                        <div class="hobby-item" v-for="h in hobbies" :key="h.name">
+                          <span class="hobby-ico"><ui-icon :name="h.icon" :size="18"></ui-icon></span>
+                          <div><strong>{{ h.name }}</strong><p>{{ h.desc }}</p></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="acc-item" :class="{ open: openIndex === 3 }">
+                <button type="button" class="acc-head" @click="toggleAcc(3)" :aria-expanded="openIndex === 3">
+                  <span class="acc-num">04</span>
+                  <span class="acc-title">关于这个博客</span>
+                  <span class="acc-icon"><ui-icon name="chevron-down" :size="16"></ui-icon></span>
+                </button>
+                <div class="acc-body">
+                  <div class="acc-body-inner">
+                    <div class="acc-content">
+                      <p class="acc-p">
+                        「鑫语手记」是我的第一个个人博客，也是《Web 前端设计与开发》的课程设计作品。
+                        页面使用原生 <strong>HTML + CSS + JavaScript</strong> 搭建，并引入 <strong>Vue 3</strong> 负责帖子渲染、点赞、轮播、折叠面板等动态交互。
+                      </p>
+                      <p class="acc-p">
+                        文章、留言、账号和备忘录都保存在浏览器本地（localStorage），所以发帖后回到首页就能看到最新文章。全站不依赖网络，离线也能正常运行。
+                      </p>
+                      <div class="tag-list">
+                        <span class="tag-chip" v-for="t in blogTags" :key="t">{{ t }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 侧栏：近况 + 备忘录 -->
+            <aside class="about-aside">
+              <div class="status-card card-dark" data-reveal>
+                <span class="status-label"><span class="pulse-dot"></span>Now · 近况</span>
+                <h3>正在学习 Vue 3，<br>也在认真生活。</h3>
+                <ul class="status-list">
+                  <li><ui-icon name="book" :size="15"></ui-icon><span>最近在读《你不知道的 JavaScript》</span></li>
+                  <li><ui-icon name="terminal" :size="15"></ui-icon><span>正在写：本博客的课程设计报告</span></li>
+                  <li><ui-icon name="compass" :size="15"></ui-icon><span>本周目标：独立完成一个 Vue 小项目</span></li>
+                </ul>
+                <p class="status-quote">“ 慢慢来，比较快。 ”</p>
+              </div>
+
+              <div class="memo-card card" data-reveal>
+                <div class="memo-head">
+                  <h3><ui-icon name="check" :size="17"></ui-icon>我的备忘录</h3>
+                  <span class="memo-count">{{ memoPending }} 项待办</span>
+                </div>
+                <form class="memo-form" @submit.prevent="handleAddMemo">
+                  <input class="memo-input" type="text" v-model="memoInput" maxlength="30" placeholder="记一件待办小事…" aria-label="备忘录内容">
+                  <button type="submit" class="memo-add" aria-label="添加备忘录"><ui-icon name="plus" :size="18"></ui-icon></button>
+                </form>
+                <ul class="memo-list" v-if="memos.length">
+                  <li class="memo-item" v-for="m in memos" :key="m.id" :class="{ done: m.done }">
+                    <button type="button" class="memo-check" @click="handleToggleMemo(m.id)" :aria-label="m.done ? '标记为未完成' : '标记为已完成'">
+                      <ui-icon name="check" :size="12"></ui-icon>
+                    </button>
+                    <span class="memo-text">{{ m.text }}</span>
+                    <button type="button" class="memo-del" @click="handleDeleteMemo(m.id)" aria-label="删除备忘">
+                      <ui-icon name="x" :size="14"></ui-icon>
+                    </button>
+                  </li>
+                </ul>
+                <p class="memo-empty" v-else>还没有备忘，记一笔吧。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 图片轮播 ============ -->
+      <section class="section" id="gallery" style="padding-top: 12px;">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <span class="eyebrow">Gallery</span>
+              <h2 class="section-title">镜头里的世界</h2>
+              <p class="section-sub">把喜欢的瞬间留在取景框里。轮播每 5 秒自动切换，也可以手动翻页。</p>
+            </div>
+          </div>
+
+          <div class="carousel" data-reveal @mouseenter="carouselPaused = true" @mouseleave="carouselPaused = false">
+            <div class="carousel-track" :style="{ transform: 'translateX(-' + currentSlide * 100 + '%)' }">
+              <div class="carousel-slide" v-for="(s, i) in slides" :key="s.title" :class="{ active: i === currentSlide }">
+                <img :src="s.img" :alt="s.title">
+                <div class="carousel-caption">
+                  <span class="carousel-tag">{{ s.tag }}</span>
+                  <h3 class="carousel-title">{{ s.title }}</h3>
+                  <p class="carousel-desc">{{ s.desc }}</p>
+                </div>
+              </div>
+            </div>
+            <span class="carousel-count">{{ pad(currentSlide + 1) }} / {{ pad(slides.length) }}</span>
+            <button type="button" class="carousel-btn prev" @click="prevSlide" aria-label="上一张图片">
+              <ui-icon name="arrow-left" :size="20"></ui-icon>
+            </button>
+            <button type="button" class="carousel-btn next" @click="nextSlide" aria-label="下一张图片">
+              <ui-icon name="arrow-right" :size="20"></ui-icon>
+            </button>
+            <div class="carousel-dots">
+              <button type="button" v-for="(s, i) in slides" :key="i" :class="{ active: i === currentSlide }" @click="goSlide(i)" :aria-label="'查看第 ' + (i + 1) + ' 张图片'"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 最新文章 ============ -->
+      <section class="section" id="posts" style="padding-top: 28px;">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <span class="eyebrow">Latest Posts</span>
+              <h2 class="section-title">最新文章</h2>
+              <p class="section-sub">学习笔记、生活随想与旅途见闻，都会第一时间发布在这里。</p>
+            </div>
+            <a class="section-link" href="post.html">
+              <ui-icon name="pen" :size="16"></ui-icon>我也要写一篇<ui-icon name="arrow-right" :size="15"></ui-icon>
+            </a>
+          </div>
+
+          <!-- 分类筛选 -->
+          <div class="filter-bar" data-reveal>
+            <button type="button" class="filter-btn" v-for="c in categories" :key="c" :class="{ active: activeCategory === c }" @click="activeCategory = c">
+              {{ c }}<span class="count">{{ countOf(c) }}</span>
+            </button>
+          </div>
+
+          <!-- 帖子列表：由 posts 数组动态渲染 -->
+          <div class="posts-grid" v-if="filteredPosts.length">
+            <article class="post-card" v-for="(p, i) in visiblePosts" :key="p.id" role="button" tabindex="0"
+                     :style="{ animationDelay: (i % 3) * 70 + 'ms' }" @click="openReader(p)" @keyup.enter="openReader(p)">
+              <div class="post-tile" :class="'tile-' + tileClass(p.category)">
+                <span class="tile-word">{{ wordOf(p.category) }}</span>
+                <span class="post-cat">{{ p.category }}</span>
+                <span class="tile-date"><ui-icon name="calendar" :size="13"></ui-icon>{{ formatDate(p.createdAt, false) }}</span>
+              </div>
+              <div class="post-body">
+                <h3 class="post-title">{{ p.title }}</h3>
+                <p class="post-excerpt">{{ excerpt(p.content, 76) }}</p>
+                <div class="post-foot">
+                  <span class="post-author">
+                    <span class="mini-avatar">
+                      <img v-if="p.author === '金佳鑫'" src="images/avatar.svg" alt="">
+                      <template v-else>{{ p.author.slice(0, 1) }}</template>
+                    </span>
+                    {{ p.author }}
+                  </span>
+                  <button type="button" class="like-btn" :class="{ liked: isLiked(p.id) }" :aria-pressed="isLiked(p.id)"
+                          :aria-label="isLiked(p.id) ? '取消点赞' : '点赞'" @click.stop="handleLike(p.id)">
+                    <ui-icon name="heart" :size="15" :filled="isLiked(p.id)"></ui-icon>
+                    <span class="like-label">{{ p.likes }}</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="posts-empty" v-else>这个分类下还没有文章，去写一篇吧。</div>
+
+          <div class="posts-more" v-if="filteredPosts.length > visibleCount">
+            <button type="button" class="btn btn-ghost" @click="visibleCount += 3">
+              <ui-icon name="plus" :size="16"></ui-icon>加载更多文章
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 留言引导横幅 ============ -->
+      <section class="section" style="padding-top: 0; padding-bottom: 56px;">
+        <div class="container">
+          <div class="cta-band" data-reveal>
+            <div class="cta-copy">
+              <span class="eyebrow">Say Hi</span>
+              <h2>有话想对我说？<br>去留言板坐坐吧。</h2>
+              <p>无论是文章里的想法、学习上的困惑，还是单纯想打个招呼，都欢迎写在留言板上，我都会认真看。</p>
+            </div>
+            <div class="cta-actions">
+              <a href="message.html" class="btn btn-primary btn-lg"><ui-icon name="message" :size="18"></ui-icon>前往留言板</a>
+              <a href="post.html" class="btn btn-light btn-lg"><ui-icon name="pen" :size="18"></ui-icon>写一篇文章</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <blog-footer></blog-footer>
+
+    <!-- 文章阅读弹窗 -->
+    <transition name="modal">
+      <div class="modal-mask" v-if="readingPost" @click.self="closeReader">
+        <div class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+          <button type="button" class="icon-btn reader-close" @click="closeReader" aria-label="关闭文章">
+            <ui-icon name="x" :size="18"></ui-icon>
+          </button>
+          <span class="post-cat reader-cat">{{ readingPost.category }}</span>
+          <h2 class="reader-title" id="reader-title">{{ readingPost.title }}</h2>
+          <div class="reader-info">
+            <span><ui-icon name="user" :size="14"></ui-icon>{{ readingPost.author }}</span>
+            <span><ui-icon name="calendar" :size="14"></ui-icon>{{ formatDate(readingPost.createdAt) }}</span>
+            <span><ui-icon name="clock" :size="14"></ui-icon>约 {{ readingTime(readingPost.content) }} 分钟读完</span>
+          </div>
+          <div class="reader-content">
+            <p v-for="(para, idx) in paragraphs(readingPost.content)" :key="idx">{{ para }}</p>
+          </div>
+          <div class="reader-foot">
+            <span>感谢阅读，愿你今天也有好心情。</span>
+            <button type="button" class="like-btn" :class="{ liked: isLiked(readingPost.id) }" @click="handleLike(readingPost.id)">
+              <ui-icon name="heart" :size="15" :filled="isLiked(readingPost.id)"></ui-icon>
+              <span class="like-label">{{ readingPost.likes }}</span> 喜欢
+            </button>
+          </div>
+        </div>
+      </div>
+    </transition>
+  </div>
+
+  <script src="js/vendor/vue.global.prod.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
