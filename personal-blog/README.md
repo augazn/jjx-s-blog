@@ -10,11 +10,8 @@
 
 如需通过本地服务器访问，也可以在该目录执行：
 
-```bash
-python -m http.server 8080
-# 然后访问 http://localhost:8080/index.html
-```
 
+https://augazn.github.io/jjx-s-blog/personal-blog/
 ## 二、页面与功能
 
 | 页面 | 文件 | 主要功能 |
